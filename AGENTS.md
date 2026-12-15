@@ -77,7 +77,8 @@ without a human at the keyboard — the best way to check the environment works:
   so the heat-up, fracture, and lava landing can be reviewed in motion.
 - Scene flags: `--still`, `--gameover`, `--menu` (default is the mid-line-clear
   "carnage" scene).
-- Performance telemetry over N frames: `DISPLAY=:1 ./target/debug/bloxide --telemetry --frames=N`.
+- Performance telemetry over N frames: `DISPLAY=:1 ./target/debug/bloxide --telemetry=N`
+  (600 frames when `N` is left out).
 
 ## Agent mode (text-driven play)
 
