@@ -21,6 +21,37 @@ which runs [`.cursor/install.sh`](.cursor/install.sh). That script:
   fails with `error[E0658]`.
 - Runs `cargo build`.
 
+## Windows
+
+Which setup a Windows machine needs depends on whether it has the Visual C++
+Build Tools:
+
+- **With them**: install Rust with its defaults and run `cargo build`. This uses
+  the `x86_64-pc-windows-msvc` target, which CI also uses for releases.
+- **Without them**: run [`.cursor/install.ps1`](.cursor/install.ps1), which needs
+  no administrator rights:
+  `powershell -ExecutionPolicy Bypass -File .cursor\install.ps1`. It installs
+  Rust's `x86_64-pc-windows-gnu` toolchain and a full MinGW-w64, adds them to the
+  user `PATH`, makes that toolchain the default, and runs `cargo build`. Open a
+  new shell afterwards to pick up the `PATH` change.
+
+The other commands in this file work the same way without the `DISPLAY=:1`
+prefix. Problems specific to Windows:
+
+- `linker link.exe not found` means the MSVC toolchain is active without the
+  Build Tools. Run the script above.
+- `ld: cannot find -limm32` means the GNU toolchain is using its bundled subset
+  of MinGW-w64, which lacks a library miniquad links. Run the script above, or
+  open a new shell if it has already run.
+- `WGL_ARB_pixel_format is required` at startup means the machine has no OpenGL
+  driver, which is normal on a VM without a GPU. Building and testing still
+  work. To run the game there, copy `opengl32.dll` and `libgallium_wgl.dll` from
+  the `x64` folder of a [Mesa build](https://github.com/pal1000/mesa-dist-win/releases)
+  next to `bloxide.exe`, and set `GALLIUM_DRIVER=llvmpipe`.
+- In Windows PowerShell, `Add-Content` cannot append to an `--agent=PATH` file
+  while the game has it open, and `>>` writes UTF-16. Use
+  `'l3 drop' | Out-File $path -Append -Encoding ascii`.
+
 ## Standard commands
 
 | Action | Command |
